@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AnimeStream - Streaming Anime</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#100e18;color:white;font-family:Arial,sans-serif}
+header{padding:20px;display:flex;justify-content:space-between;align-items:center;background:#191624}
+.logo{font-size:25px;font-weight:bold;color:#a78bfa}
+nav a{color:white;text-decoration:none;margin-left:12px;font-size:13px}
+.hero{padding:55px 22px;background:linear-gradient(120deg,#302052,#11101a 75%);min-height:260px}
+.hero h1{font-size:32px;margin-bottom:15px}
+.hero p{color:#d0c8dc;line-height:1.6;margin-bottom:20px}
+.btn{background:#8b5cf6;color:white;border:0;padding:13px 20px;border-radius:8px;font-weight:bold;cursor:pointer}
+section{padding:25px 18px}
+h2{font-size:21px;margin-bottom:18px}
+.search{width:100%;padding:14px;border:1px solid #494052;border-radius:9px;background:#211d2b;color:white;margin-bottom:18px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
+.filters button{background:#292435;color:white;border:0;padding:9px 14px;border-radius:20px;cursor:pointer}
+.filters button.active{background:#8b5cf6}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{background:#201c2b;border-radius:12px;overflow:hidden}
+.poster{height:155px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:20px;font-weight:bold;background:linear-gradient(145deg,#7045a6,#24203b)}
+.card h3{font-size:15px;padding:12px 10px 5px}
+.card p{font-size:12px;color:#b9b1c7;padding:0 10px 13px}
+footer{text-align:center;padding:25px;color:#aaa;font-size:12px}
+.hidden{display:none}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}.hero{padding:80px 55px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">ANIMESTREAM</div>
+<nav>
+<a href="#accueil">Accueil</a>
+<a href="#catalogue">Animés</a>
+</nav>
+</header>
+
+<div class="hero" id="accueil">
+<h1>Bienvenue dans ton univers Anime !</h1>
+<p>Découvre tes univers préférés et retrouve les animés qui te passionnent.</p>
+<a href="#catalogue"><button class="btn">Explorer le catalogue</button></a>
+</div>
+
+<section id="catalogue">
+<h2>Découvrir les animés</h2>
+
+<input class="search" id="search" placeholder="Rechercher un animé...">
+
+<div class="filters">
+<button class="active" onclick="filterAnime('Tous',this)">Tous</button>
+<button onclick="filterAnime('Action',this)">Action</button>
+<button onclick="filterAnime('Aventure',this)">Aventure</button>
+<button onclick="filterAnime('Romance',this)">Romance</button>
+</div>
+
+<div class="grid" id="grid">
+
+<div class="card" data-genre="Action">
+<div class="poster">⚔️ Action</div>
+<h3>Mon animé préféré</h3>
+<p>Action • Épisodes à venir</p>
+</div>
+
+<div class="card" data-genre="Aventure">
+<div class="poster" style="background:linear-gradient(145deg,#247d83,#18253e)">🌊 Aventure</div>
+<h3>Voyage fantastique</h3>
+<p>Aventure • Épisodes à venir</p>
+</div>
+
+<div class="card" data-genre="Romance">
+<div class="poster" style="background:linear-gradient(145deg,#a84f82,#39223f)">🌸 Romance</div>
+<h3>Histoire d'amour</h3>
+<p>Romance • Épisodes à venir</p>
+</div>
+
+<div class="card" data-genre="Action">
+<div class="poster" style="background:linear-gradient(145deg,#a34a35,#38202a)">🔥 Combat ultime</div>
+<h3>Le dernier héros</h3>
+<p>Action • Épisodes à venir</p>
+</div>
+
+</div>
+</section>
+
+<footer>
+<p>ANIMESTREAM © 2026</p>
+<p>Plateforme dédiée aux contenus diffusés avec autorisation.</p>
+</footer>
+
+<script>
+function filterAnime(genre,button){
+document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+document.querySelectorAll('.card').forEach(card=>{
+card.classList.toggle('hidden',genre!=='Tous'&&card.dataset.genre!==genre);
+});
+}
+document.getElementById('search').addEventListener('input',function(){
+const value=this.value.toLowerCase();
+document.querySelectorAll('.card').forEach(card=>{
+card.classList.toggle('hidden',!card.innerText.toLowerCase().includes(value));
+});
+});
+</script>
+
+</body>
+</html>
